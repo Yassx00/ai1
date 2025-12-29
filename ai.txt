@@ -1,0 +1,246 @@
+----------BEFORE-----------------
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shdow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div class="pricing">
+<h2 class="title">Basic Plan<h2>
+<p class="price">$9.99 /month</p>
+
+<ul class="features">
+<li>1 GB Storage</li>
+<li>Basic Support</li>
+<li>All Core Features</li>
+</ul>
+
+<button class="btn">Start Trial</button>
+</div>
+
+</body>
+</html>
+
+
+-------------AFTER---------------
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reusable Pricing Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 40px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .pricing-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    .pricing-card {
+      width: 280px;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 16px 20px;
+      text-align: left;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card .price {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 12px;
+    }
+
+    .pricing-card .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .pricing-card .features li {
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    .pricing-card .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.2s ease;
+    }
+
+    .pricing-card .btn:hover {
+      background: darkblue;
+    }
+
+    /* Simple responsiveness */
+    @media (max-width: 600px) {
+      .pricing-card {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pricing-container" id="pricing-container"></div>
+
+  <script>
+    // Reusable function: Card(title, price, features, buttonText)
+    function createPricingCard({ title, price, features, buttonText = 'Start Trial' }) {
+      const card = document.createElement('div');
+      card.className = 'pricing-card';
+
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'title';
+      titleEl.textContent = title;
+
+      const priceEl = document.createElement('p');
+      priceEl.className = 'price';
+      priceEl.textContent = price;
+
+      const featuresList = document.createElement('ul');
+      featuresList.className = 'features';
+
+      features.forEach((feature) => {
+        const li = document.createElement('li');
+        li.textContent = feature;
+        featuresList.appendChild(li);
+      });
+
+      const button = document.createElement('button');
+      button.className = 'btn';
+      button.textContent = buttonText;
+      button.addEventListener('click', () => {
+        alert('You selected: ' + title);
+      });
+
+      card.appendChild(titleEl);
+      card.appendChild(priceEl);
+      card.appendChild(featuresList);
+      card.appendChild(button);
+
+      return card;
+    }
+
+    // Example usage
+    const container = document.getElementById('pricing-container');
+
+    const plans = [
+      {
+        title: 'Basic Plan',
+        price: '$9.99 / month',
+        features: ['1 GB Storage', 'Basic Support', 'All Core Features'],
+        buttonText: 'Start Basic',
+      },
+      {
+        title: 'Pro Plan',
+        price: '$19.99 / month',
+        features: ['10 GB Storage', 'Priority Support', 'Advanced Analytics'],
+        buttonText: 'Go Pro',
+      },
+      {
+        title: 'Enterprise Plan',
+        price: '$49.99 / month',
+        features: ['Unlimited Storage', '24/7 Support', 'Custom Integrations'],
+        buttonText: 'Contact Sales',
+      },
+    ];
+
+    plans.forEach((plan) => {
+      const card = createPricingCard(plan);
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+-------------PROMPT-------------
+
+
+
+1) Find and fix all HTML/CSS bugs and improve basic layout, keeping it simple.
+
+2) Then refactor it into a reusable component Card(title, price, features, buttonText) using vanilla JS, so I can easily create multiple     pricing cards from data.
+
+3) Make the layout responsive and keep the styles clean and readable.
+
+4) Show me both the fixed original version and the refactored reusable version.
